@@ -46,9 +46,11 @@ export function Directory({
     if (!needle) return true;
     const blob = [
       question.title,
+      question.about,
       question.ask,
       question.distillation,
       question.expert.risk,
+      question.sampleForecast?.outcome,
       ...question.places.map((item) => item.name),
       ...question.signals.map((signal) => `${signal.text} ${signal.who} ${signal.place}`),
     ]
@@ -63,7 +65,7 @@ export function Directory({
       .filter((signal) => {
         const needle = query.trim().toLowerCase();
         if (!needle) return true;
-        return `${signal.text} ${signal.who} ${signal.place} ${question.title}`.toLowerCase().includes(needle);
+        return `${signal.text} ${signal.who} ${signal.place} ${question.title} ${question.about}`.toLowerCase().includes(needle);
       })
       .map((signal) => ({ question, signal })),
   );
@@ -105,9 +107,10 @@ export function Directory({
 
   const voiceCount = visibleSignals.length;
   const filtersActive = Boolean(query || stakes || tag || place);
+  const compact = initialView !== "field";
 
   return (
-    <div>
+    <div className={compact ? "directory directory-compact" : "directory"}>
       <div className="toolbar">
         <div className="toggle-row">
           <button
@@ -136,8 +139,40 @@ export function Directory({
           </button>
         </div>
         <p className="count-pill">
-          {voiceCount} {voiceCount === 1 ? "voice" : "voices"} on the ground
+          {voiceCount} {voiceCount === 1 ? "voice" : "voices"}
         </p>
+        <label className="search-label">
+          <span className="sr-only">Search by place or words</span>
+          <input
+            className="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search by place or words"
+            type="search"
+          />
+        </label>
+        <label className="select-label">
+          <span className="sr-only">Kind of stake</span>
+          <select className="select" value={stakes} onChange={(event) => setStakes(event.target.value)} aria-label="Kind of stake">
+            <option value="">All kinds</option>
+            {stakesFilters.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="select-label">
+          <span className="sr-only">Tag</span>
+          <select className="select" value={tag} onChange={(event) => setTag(event.target.value as "" | Tag)} aria-label="Tag">
+            <option value="">All tags</option>
+            {tagFilters.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
       <div className="place-board">
         {Array.from(tiles.values())
@@ -151,52 +186,17 @@ export function Directory({
             aria-pressed={place === tile.name}
             onClick={() => setPlace((current) => (current === tile.name ? "" : tile.name))}
           >
-            <span className="place-count">
-              {tile.count} {tile.count === 1 ? "voice" : "voices"}
-            </span>
             <span className="place-name">{tile.name}</span>
+            <span className="place-count">{tile.count}</span>
           </button>
         ))}
       </div>
 
-      <div className="filters">
-        <label className="search-label">
-          <span className="sr-only">Search by place or words</span>
-          <input
-            className="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by place or words"
-            type="search"
-          />
-        </label>
-        <label className="select-label">
-          <span className="sr-only">Stakes</span>
-          <select className="select" value={stakes} onChange={(event) => setStakes(event.target.value)} aria-label="Stakes">
-            <option value="">Stakes</option>
-            {stakesFilters.map((item) => (
-              <option key={item.value} value={item.value}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="select-label">
-          <span className="sr-only">Tag</span>
-          <select className="select" value={tag} onChange={(event) => setTag(event.target.value as "" | Tag)} aria-label="Tag">
-            <option value="">Tag</option>
-            {tagFilters.map((item) => (
-              <option key={item.value} value={item.value}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <p className="credit">
-        Sample floor. Voices already here are composites, so you can try the shape. What you add stays in this browser.
-      </p>
+      {compact ? null : (
+        <p className="credit">
+          Sample floor. Voices here are composites. What you add stays in this browser.
+        </p>
+      )}
 
       {initialView !== "field" && filtered.length === 0 ? (
         <Empty onClear={clearFilters} filtersActive={filtersActive} noun="question" />
@@ -205,18 +205,49 @@ export function Directory({
         <Empty onClear={clearFilters} filtersActive={filtersActive} noun="field record" />
       ) : null}
 
-      {sections.map((topic) => (
-        <section key={topic.value} className="dir-topic" aria-labelledby={`dir-${topic.value}`}>
-          <h2 id={`dir-${topic.value}`}>{topic.label}</h2>
-          <div className="grid">
-            {initialView === "field"
-              ? topic.fields.map(({ question, signal }) => (
-                  <QuestionCard key={signal.id} question={question} signal={signal} />
-                ))
-              : topic.questions.map((question) => <QuestionCard key={question.slug} question={question} />)}
+      {compact ? (
+        <>
+          <div className="dir-legend" role="group" aria-label="Question categories">
+            {stakesFilters.map((topic) => (
+              <button
+                key={topic.value}
+                type="button"
+                className="dir-legend-item"
+                data-topic={topic.value}
+                data-active={stakes === topic.value}
+                aria-pressed={stakes === topic.value}
+                onClick={() => setStakes((current) => (current === topic.value ? "" : topic.value))}
+              >
+                <span className="dir-legend-label">{topic.label}</span>
+                <span className="dir-legend-blurb">{topic.blurb}</span>
+              </button>
+            ))}
           </div>
-        </section>
-      ))}
+          <div className="dir-board-flat">
+            {stakesFilters
+              .flatMap((topic) => filtered.filter((question) => question.stakes === topic.value))
+              .map((question) => (
+                <QuestionCard key={question.slug} question={question} compact />
+              ))}
+          </div>
+        </>
+      ) : (
+        <div className="dir-stack">
+          {sections.map((topic) => (
+            <section key={topic.value} className="dir-topic" aria-labelledby={`dir-${topic.value}`}>
+              <div className="dir-head">
+                <h2 id={`dir-${topic.value}`}>{topic.label}</h2>
+                <p className="dir-blurb">{topic.blurb}</p>
+              </div>
+              <div className="grid">
+                {topic.fields.map(({ question, signal }) => (
+                  <QuestionCard key={signal.id} question={question} signal={signal} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

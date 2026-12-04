@@ -3,7 +3,8 @@ import type { Question } from "./types";
 export const questions: Question[] = [
   {
     slug: "who-the-model-calls-back",
-    title: "Who the model calls back",
+    title: "Hiring software that never called back",
+    about: "Hiring screen",
     ask: "When software reads the applications, who never hears anything, and who was in the room when that rule was chosen?",
     distillation:
       "Hiring software is sold as a way to see past bias and get through a pile of CVs. In an office it is a silence: the people the model never calls, and the score they are not shown. This question is for that silence. The voices are composites.",
@@ -43,7 +44,8 @@ export const questions: Question[] = [
   },
   {
     slug: "the-benefit-the-model-stopped",
-    title: "The benefit the model stopped",
+    title: "A benefit the model already refused",
+    about: "Benefits assessment",
     ask: "When a model writes the assessment, who can still change a decision that takes away a person's income?",
     distillation:
       "In a benefits office a model can draft the finding before a person has sat with the claimant. The letter still reads as if a human decided. This question is for the gap between the draft and the name on the letter. The voices are composites.",
@@ -78,7 +80,8 @@ export const questions: Question[] = [
   },
   {
     slug: "the-flag-someone-approved",
-    title: "A security hold that shipped",
+    title: "A biosecurity hold that shipped anyway",
+    about: "Genetic screen",
     ask: "When a screen stops an order because the material could be used to make a dangerous pathogen, does it still leave the building?",
     distillation:
       "Biosecurity here means keeping the means to make a dangerous pathogen out of the wrong hands. Companies that print genetic material screen orders for that reason. A hold only counts if the material stays. This question asks whether a security hold was lifted, and the order shipped, without a person who could judge the risk. It does not ask what the order contained, or how the screen decides. The voices are composites.",
@@ -119,7 +122,8 @@ export const questions: Question[] = [
   },
   {
     slug: "the-model-that-booked-the-slot",
-    title: "Work that would worsen a pathogen",
+    title: "Pathogen work booked before the review",
+    about: "Dual-use lab work",
     ask: "When a model proposes making a pathogen easier to spread or harder to treat, does a biosecurity review happen before the work starts?",
     distillation:
       "Biosecurity here is the review that stops work which would make a dangerous pathogen worse, on purpose or by accident. Models now draft that kind of proposal overnight. This question asks whether the review happened before the work was committed. It does not ask what change was proposed, or how to make one. The voices are composites.",
@@ -155,7 +159,8 @@ export const questions: Question[] = [
   },
   {
     slug: "cash-before-the-loss",
-    title: "Did the cash come first",
+    title: "Drought cash that arrived after the animals died",
+    about: "Anticipatory cash",
     ask: "When a forecast sends money before a drought, does it arrive before the animals die?",
     distillation:
       "The IRC describes Follow the Forecasts, which uses a climate forecast to release cash before a shock, and says assistance can move several times faster than a response that waits. In Somalia’s Mudug region they have published an account of a household that kept livestock alive because the money came early. This question is for the compound next to that one. Who was paid in time, and who met the drought with nothing? The voices here are composites. They are not IRC clients, and this is not an IRC record.",
@@ -196,7 +201,8 @@ export const questions: Question[] = [
   },
   {
     slug: "mentor-in-the-pocket",
-    title: "The mentor in a teacher’s pocket",
+    title: "A WhatsApp mentor that left class unchanged",
+    about: "WhatsApp mentor",
     ask: "When a teacher’s help arrives on WhatsApp, does the class change, or only the phone?",
     distillation:
       "The IRC describes aprendIA, a mentor for teachers in crisis, on WhatsApp. They say it is in use in Maiduguri and elsewhere in Nigeria, and that it helps with the skill, the problem in the room, and materials in the teacher’s language. This question asks the room, not the dashboard. Did a child learn something that week that they would not have learned without the phone? The voices here are composites, not IRC records.",
@@ -237,7 +243,8 @@ export const questions: Question[] = [
   },
   {
     slug: "the-door-the-chat-named",
-    title: "The door a chatbot named",
+    title: "A help chat that named a closed clinic",
+    about: "Help chat",
     ask: "When AI tells someone in your neighbourhood, or in a crisis, where to get help, does that door open?",
     distillation:
       "The IRC says AI can help people in crisis find trusted information faster, and that a human stays accountable for the decision. Signpost is their digital help desk. They also describe a mental health chat in Jordan that helps a person name what they are feeling and points them to a service. This question starts the moment after the answer. Did the place named have a person, a bed, or a form, in a language the speaker could use? If a help chat has been deployed where you live, this is the same question. The voices here are composites, not IRC clients.",
@@ -278,7 +285,8 @@ export const questions: Question[] = [
   },
   {
     slug: "drones-after-dark",
-    title: "A weapon that chooses",
+    title: "A drone that picks its own target",
+    about: "Autonomous targeting",
     ask: "What can a person say when a machine overhead can pick a target without anyone in the loop?",
     distillation:
       "A weapon that selects its own target is usually debated as doctrine. People under the flight path already have the other evidence: the hour, the sound, and whether they go downstairs. This question is for that evidence, before a strike is explained as a success.",
@@ -316,7 +324,8 @@ export const questions: Question[] = [
   },
   {
     slug: "clinic-queue",
-    title: "Who the model sends home",
+    title: "Clinic software that sent her home",
+    about: "Clinic triage",
     ask: "When software decides who is sick enough to be seen, who is turned away?",
     distillation:
       "A model on the intake desk is sold as a way to save beds. The people sent home can tell you whether the bed was the thing they needed. This question collects who was turned away, in which language, and who came back worse.",
@@ -351,7 +360,8 @@ export const questions: Question[] = [
   },
   {
     slug: "warning-you-cannot-open",
-    title: "A flood the warning missed",
+    title: "A flood warning on the wrong phone",
+    about: "Flood early warning",
     ask: "What good is an early warning that arrives after the water, on a phone you do not have?",
     distillation:
       "Early warning is a forecast with a deadline and a life attached. If the message arrives on a phone the person does not have, the forecast can be counted a success and the flood can still take the house. This question is for the gap between the send and the person.",
@@ -379,7 +389,8 @@ export const questions: Question[] = [
   },
   {
     slug: "line-that-closed",
-    title: "The night shift a model cut",
+    title: "A night shift a model cut",
+    about: "Night shift",
     ask: "When a model removes the people who stop a failure, who is left when it fails?",
     distillation:
       "A cut described as a pilot is still a decision about who gets hurt if the line fails. This question asks who was in the room when the night shift was called waste, and who is left to hear the sound that means stop.",
@@ -413,7 +424,8 @@ export const questions: Question[] = [
   },
   {
     slug: "water-the-forecast-missed",
-    title: "A forecast that cost the herd",
+    title: "A seasonal forecast that cost the herd",
+    about: "Seasonal forecast",
     ask: "When a seasonal forecast is wrong, who loses the animals, and who still calls it skilful?",
     distillation:
       "A seasonal forecast can be competent across a region and fatal at a single well. The people who keep animals meet the error first, as dead calves, while the outlook is still filed as a success. This question is for that meeting.",
@@ -449,7 +461,8 @@ export const questions: Question[] = [
   },
   {
     slug: "street-that-changed-colour",
-    title: "A score that sends the police",
+    title: "A risk score that sent police to the block",
+    about: "Patrol score",
     ask: "What does it mean when a map you cannot see starts deciding who gets stopped?",
     distillation:
       "A risk score sends patrols, patrols make records, and records darken the score. On the block this is a van, a stop, and a number nobody was shown. This question asks what residents are living under, and who gets hurt by a colour they never saw.",

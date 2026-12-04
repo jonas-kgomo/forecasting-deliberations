@@ -13,7 +13,7 @@ export default function BiosecurityPage() {
   return (
     <>
       <Header />
-      <main id="content" className="sheet">
+      <main id="content" className="sheet sheet-index">
         <div className="wrap">
           <header className="mast">
             <h1>Biosecurity</h1>

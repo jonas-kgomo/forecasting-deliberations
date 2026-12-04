@@ -11,7 +11,7 @@ export function Mosaic() {
           How it&apos;s written
         </Link>
         <Link href="/questions/cash-before-the-loss" className="shape shape-drones">
-          Did the cash come first
+          Drought cash that arrived after the animals died
         </Link>
         <Link href="/field" className="shape shape-field">
           Field
@@ -23,7 +23,7 @@ export function Mosaic() {
           Thirteen questions open
         </Link>
         <Link href="/questions/warning-you-cannot-open" className="shape shape-warning">
-          The missed flood
+          A flood warning on the wrong phone
         </Link>
         <Link href="/method" className="shape shape-forecast">
           Forecasting deliberation

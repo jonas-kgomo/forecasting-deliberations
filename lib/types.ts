@@ -23,6 +23,7 @@ export type Signal = {
 export type Question = {
   slug: string;
   title: string;
+  about: string;
   ask: string;
   distillation: string;
   stakes: Stakes;
@@ -35,14 +36,37 @@ export type Question = {
   signals: Signal[];
 };
 
-export const stakesFilters: { value: Stakes; label: string }[] = [
-  { value: "street", label: "On your street" },
-  { value: "work", label: "At your work" },
-  { value: "forecast", label: "A forecast you cannot see" },
+export const stakesFilters: { value: Stakes; label: string; short: string; blurb: string }[] = [
+  {
+    value: "street",
+    short: "Street",
+    label: "Street, patrols, a named door",
+    blurb: "A risk score, a drone, or a help chat that named a clinic.",
+  },
+  {
+    value: "work",
+    short: "Work",
+    label: "Work, wages, a hold",
+    blurb: "Hiring, benefits, a clinic bed, a night shift, a teacher’s phone, or a security hold.",
+  },
+  {
+    value: "forecast",
+    short: "Forecast",
+    label: "Forecasts and warnings",
+    blurb: "Drought cash, a flood warning, a seasonal outlook, or work booked before a biosecurity review.",
+  },
 ];
+
+export function stakesShort(stakes: Stakes) {
+  return stakesFilters.find((item) => item.value === stakes)?.short ?? stakes;
+}
 
 export function stakesLabel(stakes: Stakes) {
   return stakesFilters.find((item) => item.value === stakes)?.label ?? stakes;
+}
+
+export function stakesBlurb(stakes: Stakes) {
+  return stakesFilters.find((item) => item.value === stakes)?.blurb ?? "";
 }
 
 export const tagFilters: { value: Tag; label: string }[] = [
@@ -53,4 +77,8 @@ export const tagFilters: { value: Tag; label: string }[] = [
 
 export function tagLabel(tag: Tag) {
   return tagFilters.find((item) => item.value === tag)?.label ?? tag;
+}
+
+export function placeLine(question: Question) {
+  return question.places.map((item) => item.name).join(" · ");
 }
