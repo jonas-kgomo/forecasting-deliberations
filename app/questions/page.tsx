@@ -13,14 +13,11 @@ export default function QuestionsPage() {
   return (
     <>
       <Header />
-      <main id="content" className="sheet">
+      <main id="content" className="sheet sheet-index">
         <div className="wrap">
-          <header className="mast">
+          <header className="mast mast-index">
             <h1>High-stakes questions</h1>
-            <p className="lede">
-              A wrong answer here is a life, a wage, or a street. Some of them ask whether AI help
-              in a neighbourhood, or in a crisis, actually arrived. Begin with what you have seen.
-            </p>
+            <p className="lede">A wrong answer is a life, a wage, or a street.</p>
           </header>
           <Directory questions={questions} initialView="questions" />
         </div>

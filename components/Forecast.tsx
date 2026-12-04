@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import type { ForecastRating, Question } from "@/lib/types";
 import { readForecasts, writeForecasts } from "@/lib/storage";
+import { Chance } from "./Chance";
 
 function gapLabel(withSystem: number, withoutSystem: number) {
   const gap = Math.abs(withSystem - withoutSystem);
@@ -26,16 +27,7 @@ function Rating({
     <article className="rating">
       <p className="qface-meta">{sample ? "Sample forecast" : who}</p>
       <p className="rating-outcome">{outcome}</p>
-      <div className="rating-pair">
-        <p>
-          <strong>{withSystem}%</strong>
-          <span>With the system in place</span>
-        </p>
-        <p>
-          <strong>{withoutSystem}%</strong>
-          <span>If it had not been there</span>
-        </p>
-      </div>
+      <Chance withSystem={withSystem} withoutSystem={withoutSystem} />
       <p className="expert-line">{gapLabel(withSystem, withoutSystem)}</p>
     </article>
   );
@@ -127,6 +119,7 @@ export function Forecast({ question }: { question: Question }) {
             onChange={(event) => setWithoutSystem(Number(event.target.value))}
           />
         </label>
+        <Chance withSystem={withSystem} withoutSystem={withoutSystem} />
         <p className="expert-line">{gapLabel(withSystem, withoutSystem)}</p>
         {error ? (
           <p className="form-error" role="alert">

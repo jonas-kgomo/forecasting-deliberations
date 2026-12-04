@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import type { Question, Signal } from "@/lib/types";
-import { stakesLabel, tagLabel } from "@/lib/types";
+import { placeLine, stakesLabel, tagLabel } from "@/lib/types";
 import { readLocal, writeLocal } from "@/lib/storage";
 import { Forecast } from "@/components/Forecast";
 
@@ -76,12 +76,16 @@ export function Room({ question }: { question: Question }) {
         All high-stakes questions
       </Link>
       <header className="mast">
+        <p className="eyebrow room-about">
+          {question.about} · {placeLine(question)}
+        </p>
         <h1>{question.title}</h1>
         <p className="lede">{question.ask}</p>
       </header>
       <p className="distill">{question.distillation}</p>
       <ul className="room-stamps">
         <li>{stakesLabel(question.stakes)}</li>
+        <li>{question.about}</li>
         {question.places.map((item) => (
           <li key={item.name}>{item.name}</li>
         ))}
@@ -90,6 +94,11 @@ export function Room({ question }: { question: Question }) {
             {tagLabel(tag)}
           </li>
         ))}
+        {question.sampleForecast ? (
+          <li>
+            Forecast: {question.sampleForecast.outcome}
+          </li>
+        ) : null}
       </ul>
       {question.tags?.includes("irc") ? (
         <p className="tag-note">

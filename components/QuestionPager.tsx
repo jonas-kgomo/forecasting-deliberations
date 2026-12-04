@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Question } from "@/lib/types";
-import { stakesFilters, tagLabel } from "@/lib/types";
+import { placeLine, stakesFilters, tagLabel } from "@/lib/types";
 
 export function QuestionPager({ questions, current }: { questions: Question[]; current: string }) {
   const index = questions.findIndex((question) => question.slug === current);
@@ -29,6 +29,7 @@ export function QuestionPager({ questions, current }: { questions: Question[]; c
           return (
             <section key={topic.value} className="pager-group" aria-labelledby={`pager-${topic.value}`}>
               <h2 id={`pager-${topic.value}`}>{topic.label}</h2>
+              <p className="dir-blurb">{topic.blurb}</p>
               <div className="pager-strip">
                 {group.map((question) => (
                   <Link
@@ -38,11 +39,11 @@ export function QuestionPager({ questions, current }: { questions: Question[]; c
                     data-topic={topic.value}
                     aria-current={question.slug === current ? "page" : undefined}
                   >
-                    <span className="pager-title">{question.title}</span>
                     <span className="pager-place">
-                      {question.places.map((place) => place.name).join(" · ")}
+                      {question.about} · {placeLine(question)}
                       {question.tags?.length ? ` · ${question.tags.map(tagLabel).join(" · ")}` : ""}
                     </span>
+                    <span className="pager-title">{question.title}</span>
                   </Link>
                 ))}
               </div>
