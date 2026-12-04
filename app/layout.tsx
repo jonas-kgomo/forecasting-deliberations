@@ -1,19 +1,6 @@
 import type { Metadata } from "next";
-import { Figtree, Newsreader } from "next/font/google";
+import { GeistSerif } from "geist/font/serif/variable";
 import "./globals.css";
-
-const display = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sans = Figtree({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: {
@@ -26,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={GeistSerif.variable}>
+      <body>
         <a className="skip" href="#content">
           Skip to content
         </a>
