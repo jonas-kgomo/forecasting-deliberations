@@ -29,8 +29,8 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  --display: var(--font-display), Georgia, serif;
-  --sans: var(--font-sans), "Avenir Next", sans-serif;
+  --display: var(--font-geist-serif), serif;
+  --sans: var(--font-geist-serif), serif;
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.55;
