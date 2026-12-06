@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import { GeistSerif } from "geist/font/serif/variable";
 import "./globals.css";
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={GeistSerif.variable}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistSerif.variable}`}>
       <body>
         <a className="skip" href="#content">
           Skip to content
