@@ -24,7 +24,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   --display: var(--font-geist-serif), serif;
-  --sans: var(--font-geist-serif), serif;
+  --sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.55;
