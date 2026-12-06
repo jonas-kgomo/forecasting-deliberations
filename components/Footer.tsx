@@ -3,7 +3,7 @@ import Link from "next/link";
 export function Footer() {
   return (
     <footer className="footer">
-      <p className="footer-name">the Ground</p>
+      <p className="footer-name">Foreground</p>
       <nav className="footer-nav" aria-label="Footer">
         <Link href="/questions">High-stakes questions</Link>
         <Link href="/biosecurity">Biosecurity</Link>

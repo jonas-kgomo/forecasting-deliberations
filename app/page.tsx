@@ -14,7 +14,7 @@ export default function HomePage() {
         <section className="thesis">
           <h1>A question you can answer without learning the room.</h1>
           <p>
-            Most civic rooms assume you already know how to speak in them. The Ground writes a
+            Most civic rooms assume you already know how to speak in them. Foreground writes a
             question where the stake is a life, a wage, or a street, sets an expert&apos;s risk
             beside it, and leaves the floor open for what you are actually seeing.
           </p>

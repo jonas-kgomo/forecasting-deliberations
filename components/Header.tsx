@@ -40,8 +40,7 @@ export function Header({ tone = "field" }: { tone?: "field" | "night" }) {
         <span />
       </button>
       <Link href="/" className="wordmark" onClick={() => setOpen(false)}>
-        <span className="wordmark-the">the</span>
-        <span className="wordmark-name">Ground</span>
+        <span className="wordmark-name">Foreground</span>
       </Link>
       {open ? (
         <nav className="menu" aria-label="Pages">
