@@ -4,8 +4,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "the Ground",
-    template: "%s — the Ground",
+    default: "Foreground",
+    template: "%s — Foreground",
   },
   description:
     "High-stakes questions, written so anyone with something true to say can answer. A wrong answer is a life, a wage, or a street.",

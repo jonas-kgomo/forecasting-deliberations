@@ -35,7 +35,7 @@ export default function MethodPage() {
           <header className="mast">
             <h1>How a question is written</h1>
             <p className="lede">
-              The floor is for forecasting deliberation: an expert&apos;s risk, and the ground beside it.
+              The floor is for forecasting deliberation: an expert&apos;s risk, and Foreground beside it.
             </p>
           </header>
           {steps.map((step, index) => (
