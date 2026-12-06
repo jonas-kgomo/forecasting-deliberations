@@ -8,6 +8,7 @@ export type ForecastRating = {
   outcome: string;
   withSystem: number;
   withoutSystem: number;
+  spread?: number;
 };
 
 export type Signal = {

@@ -29,7 +29,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <Header />
-      <main id="content" className="sheet">
+      <main id="content" className="sheet sheet-room">
         <div className="wrap">
           <Room question={question} />
           <QuestionPager questions={questions} current={question.slug} />
